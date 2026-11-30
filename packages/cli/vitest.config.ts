@@ -29,6 +29,11 @@ export default defineConfig({
       react: path.resolve(__dirname, '../../node_modules/react'),
     },
     setupFiles: ['./test-setup.ts'],
+    // Avoid native keytar probes hanging under parallel forks (matches
+    // integration-tests/globalSetup.ts).
+    env: {
+      GEMINI_FORCE_FILE_STORAGE: 'true',
+    },
     testTimeout: 60000,
     hookTimeout: 60000,
     pool: 'forks',

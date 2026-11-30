@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { GeminiCliAgent } from './agent.js';
 import { skillDir } from './skills.js';
 import * as path from 'node:path';
@@ -23,6 +23,14 @@ const SKILL_DIR = path.resolve(__dirname, '../test-data/skills/pirate-skill');
 const SKILL_ROOT = path.resolve(__dirname, '../test-data/skills');
 
 describe('GeminiCliAgent Skills Integration', () => {
+  beforeEach(() => {
+    vi.stubEnv('GEMINI_API_KEY', 'test-api-key');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('loads and activates a skill from a directory', async () => {
     const goldenFile = getGoldenPath('skill-dir-success');
 

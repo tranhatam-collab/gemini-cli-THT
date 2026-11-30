@@ -6,7 +6,7 @@
 | Gate | `npm run gate:machine` |
 | Machine | **CLOSED** |
 | Deploy / self-GO / secrets | **REFUSED** |
-| Tip pin | see branch `cursor/lich30-e2e-audit-f5ed` |
+| Tip pin | 4b33f14e1 · `cursor/lich30-e2e-audit-f5ed` |
 
 ## Cổng máy
 

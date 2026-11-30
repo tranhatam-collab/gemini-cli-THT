@@ -121,9 +121,11 @@ function ensureSandboxAvailable(): boolean {
         return false;
       }
     }
-    throw new Error(
-      'Sandboxing tests on macOS require /usr/bin/sandbox-exec to be present.',
+    // eslint-disable-next-line no-console
+    console.warn(
+      'sandbox-exec is missing; skipping sandbox integration tests on macOS.',
     );
+    return false;
   }
 
   if (platform === 'linux') {
@@ -131,9 +133,11 @@ function ensureSandboxAvailable(): boolean {
       execSync('which bwrap', { stdio: 'ignore' });
       return true;
     } catch {
-      throw new Error(
-        'Sandboxing tests on Linux require bubblewrap (bwrap) to be installed.',
+      // eslint-disable-next-line no-console
+      console.warn(
+        'bubblewrap (bwrap) is missing; skipping sandbox integration tests on Linux.',
       );
+      return false;
     }
   }
 

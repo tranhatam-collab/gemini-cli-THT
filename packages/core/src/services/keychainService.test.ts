@@ -80,6 +80,9 @@ describe('KeychainService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     process.env = { ...originalEnv };
+    // Global test-setup forces file storage for headless hosts; native-path
+    // cases in this file need the env unset unless a test sets it explicitly.
+    delete process.env['GEMINI_FORCE_FILE_STORAGE'];
     service = new KeychainService(SERVICE_NAME);
     passwords = {};
 

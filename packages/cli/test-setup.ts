@@ -37,6 +37,10 @@ process.env.FORCE_GENERIC_KEYBINDING_HINTS = 'true';
 // Force generic terminal declaration to ensure stable snapshots across different host environments.
 process.env.TERM_PROGRAM = 'generic';
 
+// Avoid native keytar/libsecret hangs on headless Linux (no D-Bus secret service).
+// Matches integration-tests/globalSetup.ts.
+process.env.GEMINI_FORCE_FILE_STORAGE = 'true';
+
 import './src/test-utils/customMatchers.js';
 
 let consoleErrorSpy: vi.SpyInstance;

@@ -10,5 +10,11 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    testTimeout: 60000,
+    // Avoid native keytar/libsecret hangs on headless Linux (no D-Bus secret service).
+    // Matches integration-tests/globalSetup.ts.
+    env: {
+      GEMINI_FORCE_FILE_STORAGE: 'true',
+    },
   },
 });

@@ -9,6 +9,11 @@ if (process.env.NO_COLOR !== undefined) {
   delete process.env.NO_COLOR;
 }
 
+// Avoid native keytar/libsecret hangs on headless Linux (no D-Bus secret service).
+// Matches integration-tests/globalSetup.ts. KeychainService unit tests unset this
+// when they need to exercise the native keychain path.
+process.env.GEMINI_FORCE_FILE_STORAGE = 'true';
+
 import { setSimulate429 } from './src/utils/testUtils.js';
 import { vi, afterEach } from 'vitest';
 import { coreEvents } from './src/utils/events.js';

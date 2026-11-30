@@ -174,14 +174,37 @@ export class KeychainService {
     const testAccount = `${KEYCHAIN_TEST_PREFIX}${crypto.randomBytes(8).toString('hex')}`;
     const testPassword = 'test';
 
-    await keychain.setPassword(this.serviceName, testAccount, testPassword);
-    const retrieved = await keychain.getPassword(this.serviceName, testAccount);
-    const deleted = await keychain.deletePassword(
-      this.serviceName,
-      testAccount,
-    );
+    // keytar/libsecret can hang indefinitely on headless Linux without a
+    // working D-Bus secret service. Bound the probe so we fall back cleanly.
+    const KEYCHAIN_PROBE_TIMEOUT_MS = 3000;
+    const probe = (async () => {
+      await keychain.setPassword(this.serviceName, testAccount, testPassword);
+      const retrieved = await keychain.getPassword(
+        this.serviceName,
+        testAccount,
+      );
+      const deleted = await keychain.deletePassword(
+        this.serviceName,
+        testAccount,
+      );
+      return deleted && retrieved === testPassword;
+    })();
 
-    return deleted && retrieved === testPassword;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        probe,
+        new Promise<boolean>((_, reject) => {
+          timer = setTimeout(() => {
+            reject(new Error('Keychain functional probe timed out'));
+          }, KEYCHAIN_PROBE_TIMEOUT_MS);
+        }),
+      ]);
+    } finally {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    }
   }
 
   /**
